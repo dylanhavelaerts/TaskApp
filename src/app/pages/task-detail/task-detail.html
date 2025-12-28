@@ -1,9 +1,14 @@
-<ul>
-  <li>{{ task?.title }}</li>
-  <li>{{ task?.description }}</li>
-  <li>{{ task?.dueDate }}</li>
-  <li>{{ task?.priority }}</li>
-  <li>{{ task?.completed }}</li>
-</ul>
+@if (task) {
+  <ul>
+    <li>{{ task!.title }}</li>
+    <li>{{ task!.description }}</li>
+    <li>{{ task!.dueDate }}</li>
+    <li>{{ task!.priority }}</li>
+    <li>{{ task!.completed }}</li>
+  </ul>
 
-<a [routerLink]="['/tasks']">return to list</a>
+  <button [routerLink]="['/tasks']">return to list</button>
+  <button type="submit" (click)="removeTask(task!.id)">Remove Task</button>
+} @else {
+  <a>No task with given id</a>
+}

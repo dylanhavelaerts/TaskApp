@@ -1,0 +1,13 @@
+.taskList {
+    display: flex;
+}
+
+.toComplete{
+    width: 50%;
+}
+
+.completed {
+    width: 50%;
+    text-decoration: none;
+    list-style-type: none;
+}

@@ -1,11 +1,32 @@
-<input type="search" placeholder="Search tasks" [(ngModel)]="searchTerm" />
+  <input type="search" placeholder="Search tasks" [(ngModel)]="searchTerm" />
+  <select [(ngModel)]="sortKey">
+    <option [ngValue]="null">No sorting</option>
+    <option value="title">Sort by title</option>
+    <option value="dueDate">Sort by due date</option>
+  </select>
 
-<select [(ngModel)]="sortKey">
-  <option [ngValue]="null">No sorting</option>
-  <option value="title">Sort by title</option>
-  <option value="dueDate">Sort by due date</option>
-</select>
+<div class="taskList">
+  <div class="toComplete">
+    <h3>To Complete</h3>
+    @for (task of tasks() | taskFilter: searchTerm | taskSort: sortKey; track task.id) {
+      @if (!task.completed) {
+        <app-task-item [task]="task" (checkboxClicked)="onChildClicked($event)"></app-task-item>
+      }
+    }
+    @empty {
+      <a>No tasks to do</a>
+    }
+  </div>
 
-@for ( task of tasks | taskFilter: searchTerm | taskSort: sortKey; track task.id ) {
-<app-task-item [task]="task" (checkboxClicked)="onChildClicked($event)"> </app-task-item>
-}
+  <div class="completed">
+    <h3>Completed</h3>
+    @for (task of tasks() | taskFilter: searchTerm | taskSort: sortKey; track task.id) {
+      @if (task.completed) {
+        <app-task-item [task]="task" (checkboxClicked)="onChildClicked($event)"></app-task-item>
+      }
+    }
+    @empty {
+      <a>No completed tasks</a>
+    }
+  </div>
+</div>

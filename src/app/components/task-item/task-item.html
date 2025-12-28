@@ -2,6 +2,6 @@
   <input type="checkbox" [checked]="task.completed" (change)="notifyParent()" />
 
   <span class="task-link" [routerLink]="['/tasks', task.id]">
-    {{ task.title }} – {{ task.dueDate }}
+    {{ task.title }} – {{ task.dueDate | date: "yyyy/MM/dd"}}
   </span>
 </li>

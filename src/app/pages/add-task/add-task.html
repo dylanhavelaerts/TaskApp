@@ -1,1 +1,53 @@
-<p>add-task works!</p>
+<h2>Nieuwe task toevoegen</h2>
+
+<form
+  (submit)="
+    onSubmit(
+      title.value,
+      description.value,
+      priority.value,
+      dueDate.value,
+      completed.checked
+    );
+    $event.preventDefault()
+  "
+>
+  <div class="form-group">
+    <label for="title">Titel</label>
+    <input id="title" #title type="text" required />
+  </div>
+
+  <div class="form-group">
+    <label for="description">Beschrijving</label>
+    <textarea id="description" #description rows="3"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="priority">Prioriteit</label>
+    <select id="priority" #priority>
+      <option value="low">Laag</option>
+      <option value="medium">Gemiddeld</option>
+      <option value="high">Hoog</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="dueDate">Deadline</label>
+    <input id="dueDate" #dueDate type="date" required />
+  </div>
+
+  <div class="form-group checkbox">
+    <label>
+      <input type="checkbox" #completed />
+      Voltooid
+    </label>
+  </div>
+
+  <button type="submit">Task toevoegen</button>
+
+  @if (submissionError) {
+    <div class="error">
+      <p>{{ submissionError }}</p>
+    </div>
+  }
+</form>
