@@ -1,0 +1,11 @@
+<input type="search" placeholder="Search tasks" [(ngModel)]="searchTerm" />
+
+<select [(ngModel)]="sortKey">
+  <option [ngValue]="null">No sorting</option>
+  <option value="title">Sort by title</option>
+  <option value="dueDate">Sort by due date</option>
+</select>
+
+@for ( task of tasks | taskFilter: searchTerm | taskSort: sortKey; track task.id ) {
+<app-task-item [task]="task" (checkboxClicked)="onChildClicked($event)"> </app-task-item>
+}

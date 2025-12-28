@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "title": "Finish Angular setup",
+    "description": "Install dependencies and configure routing",
+    "dueDate": "2025-01-20",
+    "priority": "high",
+    "completed": false
+  },
+  {
+    "id": 2,
+    "title": "Create task list component",
+    "description": "Display tasks using standalone components",
+    "dueDate": "2025-01-22",
+    "priority": "medium",
+    "completed": false
+  },
+  {
+    "id": 3,
+    "title": "Style navigation bar",
+    "dueDate": "2025-01-25",
+    "priority": "low",
+    "completed": false
+  },
+  {
+    "id": 4,
+    "title": "Make a pipe for sort",
+    "description": "Sort tasks based on users choice",
+    "dueDate": "2025-01-28",
+    "priority": "medium",
+    "completed": false
+  },
+  {
+    "id": 5,
+    "title": "Create a form to add tasks",
+    "description": "Add tasks through a UI form",
+    "dueDate": "2025-01-30",
+    "priority": "high",
+    "completed": false
+  }
+]
